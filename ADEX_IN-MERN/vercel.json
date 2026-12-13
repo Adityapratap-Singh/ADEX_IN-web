@@ -2,14 +2,22 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
+  "functions": {
+    "api/download-resume.js": {
+      "includeFiles": "portfolio-new/api/_assets/**/*.pdf"
+    },
+    "api/[...path].js": {
+      "includeFiles": "portfolio-new/api/_assets/**/*.pdf"
+    }
+  },
   "rewrites": [
     {
       "source": "/adityapratap-singh",
-      "destination": "/index.html"
+      "destination": "/adityapratap-singh/index.html"
     },
     {
       "source": "/adityapratap-singh/",
-      "destination": "/index.html"
+      "destination": "/adityapratap-singh/index.html"
     }
   ]
 }

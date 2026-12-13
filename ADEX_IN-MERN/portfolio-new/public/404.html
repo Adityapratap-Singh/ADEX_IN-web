@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Game over — 404</title>
+    <link rel="stylesheet" href="/fonts.css" />
+    <style>
+      :root { --ink:#1d0f2e; --pink:#ff3d8b; --lime:#c6ff3d; --paper:#fff1d6; --mustard:#ffb800; }
+      * { box-sizing: border-box; margin: 0; }
+      body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--ink); color: var(--paper); font-family: 'Space Grotesk', system-ui, sans-serif; text-align: center; }
+      h1 { font-family: 'Bungee', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(64px, 18vw, 180px); line-height: .95; color: var(--pink); text-shadow: 6px 6px 0 var(--mustard); }
+      h2 { font-family: 'Bungee', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(24px, 5vw, 40px); margin: 18px 0 10px; color: var(--lime); }
+      p { font-family: 'Space Mono', ui-monospace, monospace; margin-bottom: 28px; }
+      .blink { animation: blink 1s steps(2, start) infinite; }
+      a { display: inline-block; font-family: 'Space Mono', ui-monospace, monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; padding: 14px 22px; color: var(--ink); background: var(--lime); border: 3px solid var(--paper); box-shadow: 5px 5px 0 var(--pink); }
+      a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); }
+      a:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--pink); }
+      a:focus-visible { outline: 3px dashed var(--lime); outline-offset: 4px; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .blink { animation: none; } a { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404</h1>
+      <h2>Game over</h2>
+      <p>This page doesn’t exist. <span class="blink">Insert coin</span> to try again.</p>
+      <a href="/">Back to the portfolio</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/download-resume.ts": {
+      "includeFiles": "api/_assets/**/*.pdf"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "^/(Aditya-Resume|aditya-resume|resume-(tech|research|leadership|management|founder))\\.pdf$",
+      "destination": "/api/resume-not-found"
+    }
+  ]
+}

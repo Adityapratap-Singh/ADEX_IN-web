@@ -6,6 +6,22 @@
   <meta name="theme-color" content="#fbf8f6" />
   <title>ADEX-IN — See Differently. Build Differently.</title>
   <meta name="description" content="ADEX-IN is a technology and innovation platform building products that empower people with disabilities around the world." />
+  <script>
+    document.addEventListener("keydown", (event) => {
+      const hasModifier = event.ctrlKey || event.metaKey || event.altKey;
+      const allowed = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
+        ["r", "w"].includes(event.key.toLowerCase());
+      const isFunctionKey = /^F([1-9]|1[0-2])$/.test(event.key);
+      if ((hasModifier && !allowed) || isFunctionKey || event.key === "ContextMenu") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener("dblclick", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  </script>
   <link rel="icon" href="/images/adex-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
