@@ -12,6 +12,7 @@ export interface Domain {
 export interface Project {
   readonly label: string;
   readonly title: string;
+  readonly category: ProjectCategory;
   readonly description: string;
   readonly technologies: string;
   readonly featured?: boolean;
@@ -23,6 +24,8 @@ export interface Project {
   /** Short filename shown in the retro window bar. */
   readonly file: string;
 }
+
+export type ProjectCategory = 'AI & ML' | 'Web & apps' | 'Hardware & IoT';
 
 export interface Experience {
   readonly when: string;
@@ -88,9 +91,11 @@ export interface NowItem {
   readonly value: string;
 }
 
+const publicAsset = (filename: string): string => `/adityapratap-singh/${filename}`;
+
 export const portfolioLinks = {
-  profileImage: '/adityapratap-singh/aditya-profile.png',
-  profileImageWebp: '/adityapratap-singh/aditya-profile.webp',
+  profileImage: publicAsset('aditya-profile.png'),
+  profileImageWebp: publicAsset('aditya-profile.webp'),
   logo: '#top',
   projects: '#projects',
   contact: '#contact',
@@ -359,6 +364,7 @@ export const projects: readonly Project[] = [
   {
     label: 'In progress · 2026 →',
     title: 'ADEX_ISL',
+    category: 'AI & ML',
     file: 'adex_isl.py',
     description: 'An offline device that turns Indian Sign Language into speech. Camera in, hand tracking, a local LLM to fix the grammar, local text-to-speech out. Zero cloud.',
     technologies: 'Python · MediaPipe · Ollama · Raspberry Pi',
@@ -367,6 +373,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Built & sold to a client',
     title: 'Automatic Parking Gate',
+    category: 'Hardware & IoT',
     file: 'parking_gate.ino',
     description: 'An Arduino gate built on a state machine, with noise-proof sensor readings and a 15 cm detection threshold. Simulated first, wired second.',
     technologies: 'Arduino Uno · C++ · HC-SR04 · Servo',
@@ -374,6 +381,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Built & sold',
     title: 'ESP32 Home Security',
+    category: 'Hardware & IoT',
     file: 'home_security.cpp',
     description: 'Motion, window, temperature and light sensors with remote control in Blynk. Automations keep running even when the Wi-Fi drops.',
     technologies: 'ESP32 · C++ · Blynk IoT · MQ-2',
@@ -381,6 +389,7 @@ export const projects: readonly Project[] = [
   {
     label: '2026 · co-authored paper',
     title: 'ARMO AI Dev Pipeline',
+    category: 'AI & ML',
     file: 'armo.py',
     description: 'A multi-agent orchestrator that turns requirements into apps, using Architect, Frontend, Backend, Security and DevOps agents on local models.',
     technologies: 'Python · Ollama · Multi-agent',
@@ -388,6 +397,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Live at my café · 2023 →',
     title: 'Hell Out Café POS',
+    category: 'Web & apps',
     file: 'hell_out_pos.app',
     description: 'A real-time point of sale and kitchen dashboard: table bills, QR ordering, auto-generated UPI payment QR codes, live kitchen status and sales analytics.',
     technologies: 'Real-time · UPI QR · Kitchen display · Analytics',
@@ -395,6 +405,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Full stack · MERN',
     title: 'VideoMeet',
+    category: 'Web & apps',
     file: 'videomeet.jsx',
     description: 'Video conferencing with WebRTC and Socket.io. Join rooms by code, chat in the meeting, keep a history, and filter NSFW content client-side with TensorFlow.js.',
     technologies: 'MongoDB · Express · React · Node · WebRTC · MUI',
@@ -402,6 +413,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Digital invitations',
     title: 'Manglam',
+    category: 'Web & apps',
     file: 'manglam.js',
     description: 'A wedding invitation platform with unique guest links, open tracking, family RSVPs and Hindi-friendly design. Built with rate limiting, bcrypt and secure cookies.',
     technologies: 'Node.js · Express · MongoDB · Helmet',
@@ -409,6 +421,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Birthday microsites',
     title: 'YayDay',
+    category: 'Web & apps',
     file: 'yayday.js',
     description: 'A builder for private, multi-slide birthday pages with music, secret codes, coupons, bucket lists and a memories gallery. Guests leave messages live.',
     technologies: 'Express · EJS · MongoDB · Socket.io · Cloudinary',
@@ -416,6 +429,7 @@ export const projects: readonly Project[] = [
   {
     label: 'Chrome extension · MV3',
     title: 'Price Comparison',
+    category: 'Web & apps',
     file: 'price_compare.crx',
     description: 'A Chrome extension and Node backend that scrapes Amazon, Flipkart, Myntra and Snapdeal with Puppeteer. Compare prices by typing a product name or selecting text on any page.',
     technologies: 'Chrome MV3 · Express · Puppeteer',
@@ -651,14 +665,14 @@ export const talks: readonly TalkItem[] = [
     where: 'Siddhant College',
     when: '',
     description: 'Presented a co-authored paper on a multi-agent AI system to a research audience.',
-    image: '/paper-presentation.png',
+    image: publicAsset('paper-presentation.png'),
   },
   {
     title: 'Entrepreneurship Cell',
     where: 'Entrepreneurship Cell',
     when: 'Siddhant College',
     description: 'Founded and led the Entrepreneurship Cell, organising college-wide events with a 70-member student team.',
-    image: '/e-cell.png',
+    image: publicAsset('e-cell.png'),
   },
 ];
 

@@ -35,7 +35,7 @@ export function Stage() {
               {talks.map((talk) => (
                 <li className="talk reveal" key={talk.title}>
                   {talk.image
-                    ? <img className="talk-photo" src={talk.image} alt={`${talk.title} at ${talk.where}`} loading="lazy" />
+                    ? <img className="talk-photo zoomable-photo" src={talk.image} alt={`${talk.title} at ${talk.where}`} loading="lazy" />
                     : <div className="photo-slot" aria-hidden="true">▣</div>}
                   <div>
                     <span className="label">{[talk.where, talk.when].filter(Boolean).join(' · ')}</span>

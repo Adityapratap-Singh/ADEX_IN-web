@@ -53,8 +53,9 @@ export function App() {
     };
   }, [expandedPhoto]);
 
-  const handlePhotoDoubleClick = (event: MouseEvent<HTMLDivElement>) => {
+  const handlePhotoClick = (event: MouseEvent<HTMLDivElement>) => {
     if (!(event.target instanceof HTMLImageElement)) return;
+    if (!event.target.classList.contains('zoomable-photo')) return;
     setExpandedPhoto({
       src: event.target.currentSrc || event.target.src,
       alt: event.target.alt,
@@ -68,7 +69,7 @@ export function App() {
 
   return (
     <>
-      <div className="app-shell" onDoubleClick={handlePhotoDoubleClick}>
+      <div className="app-shell" onClick={handlePhotoClick}>
         <a className="skip-link" href="#main">{copy.skipLink}</a>
         <IntroOverlay
           closing={portfolio.introClosing}

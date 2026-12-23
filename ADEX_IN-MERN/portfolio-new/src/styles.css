@@ -54,6 +54,7 @@ body::before {
 }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
+.zoomable-photo { cursor: zoom-in; }
 .photo-lightbox { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 48px 24px 24px; background: rgba(15, 7, 24, .92); cursor: zoom-out; }
 .photo-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border: 3px solid var(--paper); box-shadow: 8px 8px 0 var(--pink); cursor: default; }
 .photo-lightbox-close { position: absolute; top: 16px; right: 20px; width: 48px; height: 48px; border: 3px solid var(--paper); background: var(--pink); color: #fff; font: 32px/1 var(--mono); cursor: pointer; }
@@ -252,8 +253,18 @@ nav a:hover { color: var(--pink); }
 .chip { color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 6px 12px; border: 2px solid var(--line); background: var(--mustard); }
 
 .projects { padding: 100px 0; }
+.project-tools { display: grid; gap: 16px; margin: 0 0 30px; }
+.project-search { display: grid; gap: 8px; max-width: 560px; font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.project-search input { width: 100%; padding: 12px 14px; border: 3px solid var(--line); background: var(--card); color: var(--text); font: 16px var(--body); }
+.project-search input:focus-visible, .project-filter:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.project-filter { padding: 8px 14px; border: 3px solid var(--line); background: var(--card); color: var(--text); font: 700 12px var(--mono); cursor: pointer; }
+.project-filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.project-count { color: var(--text); font-family: var(--mono); font-size: 13px; }
+.project-empty { margin-top: 20px; padding: 20px; border: 3px dashed var(--line); color: var(--text); }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; gap: 34px; }
 .card { color: var(--text); background: var(--card); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--shade); display: flex; flex-direction: column; }
+.card[hidden] { display: none; }
 .card.reveal.in { transition: transform .15s steps(3), box-shadow .15s steps(3); }
 .card.reveal.in:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--shade); }
 .card-bar { background: var(--ink); color: var(--paper); padding: 8px 14px; border-bottom: 3px solid var(--line); }

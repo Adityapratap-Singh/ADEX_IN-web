@@ -40,7 +40,7 @@ export function Hero({ visitorName, lens }: HeroProps) {
             </div>
             <picture>
               <source srcSet={portfolioLinks.profileImageWebp} type="image/webp" />
-              <img src={portfolioLinks.profileImage} alt={copy.heroPhotoAlt} width={800} height={800} fetchPriority="high" />
+              <img className="zoomable-photo" src={portfolioLinks.profileImage} alt={copy.heroPhotoAlt} width={800} height={800} fetchPriority="high" />
             </picture>
             <figcaption className="window-status" aria-hidden="true">
               <span className="live-dot" /> {copy.heroWindowStatus}
