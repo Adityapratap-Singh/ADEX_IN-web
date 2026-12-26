@@ -2,9 +2,13 @@
   "name": "adex-in-mern",
   "private": true,
   "version": "1.0.0",
+  "workspaces": [
+    "portfolio-new"
+  ],
   "scripts": {
     "dev": "node server/dev.js",
-    "build": "vite build client",
+    "build": "vite build client && npm --workspace portfolio-new run build",
+    "test": "npm --prefix portfolio-new run test",
     "start": "node server/index.js",
     "seed": "node server/seed.js"
   },

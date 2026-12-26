@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
+import { getResumeFilename, readResumePdf, resolveResumeLens } from "./resumeFiles.js";
 import teamRoutes from "./routes/team.js";
 import productRoutes from "./routes/products.js";
 
@@ -35,6 +36,21 @@ app.get("/api/health", (_req, res) => res.json({
   service: "ADEX_IN",
   database: mongoose.connection.readyState === 1 ? "connected" : "fallback mode"
 }));
+app.get("/api/download-resume", async (req, res) => {
+  const lens = resolveResumeLens(req.query.lens);
+  try {
+    const resume = await readResumePdf(lens);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${getResumeFilename(lens)}"`);
+    res.setHeader("Content-Length", resume.length);
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.status(200).send(resume);
+  } catch (error) {
+    console.error("Resume download failed:", error.message);
+    res.status(503).json({ ok: false, error: "resume_unavailable" });
+  }
+});
 app.use("/api/team", teamRoutes);
 app.use("/api/products", productRoutes);
 app.use((err, _req, res, _next) => {

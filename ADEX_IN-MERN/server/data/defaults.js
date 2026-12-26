@@ -1,5 +1,5 @@
 export const defaultTeam = [
-  {name:"Adityapratap Singh",role:"Founder & CEO",desc:"Owns the company vision, strategy, leadership and long-term direction.",image:"/images/adityasingh.jpeg",linkedin:"https://www.linkedin.com/in/aadi-p-s/",order:1,active:true},
+  {name:"Adityapratap Singh",role:"Founder & CEO",desc:"Owns the company vision, strategy, leadership and long-term direction.",image:"/images/adityasingh.jpeg",linkedin:"https://www.linkedin.com/in/aadi-p-s/",slug:"adityapratap-singh",order:1,active:true},
   {name:"Dhananjay Bajgude",role:"Co-founder & CTO",desc:"Owns technology, engineering, technical architecture and R&D.",image:"/images/dhananjaybajgude.jpeg",linkedin:"https://www.linkedin.com/in/dhananjaybajgude",order:2,active:true},
   {name:"Sanket Kokane",role:"Chief Product Officer",desc:"Owns product strategy, user needs, priorities and the product roadmap.",image:"/images/sanket.jpeg",linkedin:"https://www.linkedin.com/in/sanket-kokane-8968bb2b7",order:3,active:true},
   {name:"Avdhesh Kumar Gupta",role:"Chief Operating Officer",desc:"Owns operations, execution, processes and team coordination.",image:"/images/avs.jpeg",linkedin:"https://www.linkedin.com/in/Avs-Avdhesh-gupta",order:4,active:true},
